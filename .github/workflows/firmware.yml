@@ -1,0 +1,68 @@
+# Builds a ready-to-flash image for the AI-Thinker ESP32-CAM and publishes a
+# browser flasher to GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# Run it by hand from the Actions tab. NOT YET VERIFIED: expect to adjust it
+# on the first run.
+name: Firmware
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: suite
+      - name: Fetch MicroPython and the camera modules
+        run: |
+          git clone --depth 1 -b v1.26.0 https://github.com/micropython/micropython.git
+          git clone --depth 1 https://github.com/cnadler86/micropython-camera-API.git
+          git clone --depth 1 https://github.com/cnadler86/mp_jpeg.git
+          git clone --depth 1 https://github.com/cnadler86/esp32-camera.git "$IDF_PATH/components/esp32-camera"
+          cp "$(find micropython-camera-API/src -name acamera.py | head -1)" suite/firmware/
+          for f in micropython/ports/esp32/main*/idf_component.yml; do
+            printf '  espressif/esp_new_jpeg: "^1.0.0"\n' >> "$f"
+          done
+      - name: Build
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          make -C micropython/mpy-cross
+          cd micropython/ports/esp32
+          make BOARD=ESP32_GENERIC BOARD_VARIANT=SPIRAM submodules
+          idf.py -D MICROPY_BOARD=ESP32_GENERIC -D MICROPY_BOARD_VARIANT=SPIRAM \
+            -D MICROPY_CAMERA_MODEL=AI_THINKER \
+            -D USER_C_MODULES="$GITHUB_WORKSPACE/micropython-camera-API/src/micropython.cmake" \
+            -D MICROPY_FROZEN_MANIFEST="$GITHUB_WORKSPACE/suite/firmware/manifest.py" \
+            -B build build
+          python makeimg.py build/sdkconfig build/bootloader/bootloader.bin \
+            build/partition_table/partition-table.bin build/micropython.bin \
+            build/firmware.bin build/micropython.uf2
+      - name: Assemble the flasher site
+        run: |
+          mkdir -p site
+          cp suite/docs/flash/* site/
+          cp micropython/ports/esp32/build/firmware.bin site/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32cam-suite-firmware
+          path: site/firmware.bin
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
