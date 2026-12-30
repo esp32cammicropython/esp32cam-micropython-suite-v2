@@ -1,0 +1,9 @@
+name: Idea or new board
+description: Suggest a feature or report that a board works
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to do with your camera?
+    validations:
+      required: true
