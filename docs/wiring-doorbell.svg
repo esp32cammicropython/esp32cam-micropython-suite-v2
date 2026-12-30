@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" font-family="sans-serif" font-size="15">
+  <rect width="520" height="240" fill="#fff"/>
+  <rect x="30" y="30" width="160" height="180" rx="8" fill="#e9edec" stroke="#15201f" stroke-width="2"/>
+  <text x="110" y="60" text-anchor="middle" font-weight="bold" fill="#15201f">ESP32-CAM</text>
+  <g fill="#15201f" text-anchor="end"><text x="178" y="105">IO13</text><text x="178" y="165">GND</text></g>
+  <g stroke="#0b6b60" stroke-width="3" fill="none"><path d="M190 100H330"/><path d="M190 160H430V100H390"/></g>
+  <g fill="#fff" stroke="#15201f" stroke-width="3"><circle cx="330" cy="100" r="6"/><circle cx="390" cy="100" r="6"/></g>
+  <path d="M325 82H395M360 82V62" stroke="#15201f" stroke-width="3" fill="none"/>
+  <text x="360" y="50" text-anchor="middle" fill="#15201f">Push button</text>
+  <text x="260" y="200" fill="#15201f">Battery mode: also add 10 kΩ from IO13 to 3V3.</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "app": {"mode": "web"},
+  "wifi": {"mode": "sta", "sta": {"ssid": "", "password": "", "hostname": "esp32cam"}},
+  "camera": {"frame_size": "SVGA", "quality": 85},
+  "ntp": {"timezone_offset": 0}
+}

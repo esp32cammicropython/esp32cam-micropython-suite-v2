@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install ESP32-CAM Suite</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:36rem;margin:0 auto;padding:1rem}</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<h1>Install ESP32-CAM Suite</h1>
+<ol>
+<li>Plug the AI-Thinker ESP32-CAM into this computer (programmer board or USB serial adapter).</li>
+<li>Press the button below and pick its serial port. Chrome or Edge is required.</li>
+<li>Restart the camera, join the <b>ESP32CAM-Setup</b> Wi-Fi network and follow the page.</li>
+</ol>
+<p><b>Installing erases the camera's memory, including its settings.</b></p>
+<esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+<p>Without a programmer board that resets automatically, connect IO0 to GND and press RST first.</p>
+</body>
+</html>
